@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<title>裏側ストーリー</title>
+
+<style>
+
+/* ===== 全体 ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+}
+
+/* ===== セクション ===== */
+.section {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0;
+}
+
+/* ===== 色 ===== */
+.dark {
+  background: linear-gradient(135deg, #ff2d8f, #ff6ec7);
+  color: white;
+}
+
+.light {
+  background: #fff;
+}
+
+.gray {
+  background: #f0f0f0;
+}
+
+/* ===== フル画像 ===== */
+.photo-full {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  color: white;
+}
+
+/* 黒フィルター */
+.photo-full::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+}
+
+/* 文字前面 */
+.photo-full .text {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 文字 ===== */
+.text {
+  font-size: 28px;
+}
+
+.dark .text {
+  font-size: 44px;
+  font-weight: 700;
+}
+
+/* ===== 画像（通常用） ===== */
+.section img {
+  width: 80%;
+  max-width: 300px;
+  border-radius: 15px;
+  margin-top: 20px;
+  display: block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- タイトル -->
+<section class="section dark">
+  <div class="text">自己PR動画の裏側</div>
+</section>
+
+<!-- 通常 -->
+<section class="section photo-full" style="background-image: url('foto/kamisama.jpg');">
+  <div class="text">
+    最初は、<br>どうすれば自分の良さが伝わるのか悩みました。
+  </div>
+  <img src="photo1.jpg">
+</section>
+
+<!-- フル画像① -->
+<section class="section photo-full" style="background-image: url('foto/nonoka.jpg');">
+  <div class="text">
+    自分の強みが伝わるのかを考え、<br>何回も構成を見直しました。
+  </div>
+</section>
+
+<!-- フル画像② -->
+<section class="section photo-full" style="background-image: url('foto/aki.jpg');">
+  <div class="text">
+    話し方や表情も見直し、<br>より自然に伝わるよう工夫しました。
+  </div>
+</section>
+
+<!-- 通常 -->
+<section class="section photo-full" style="background-image: url('foto/ppkon.jpg');">
+  <div class="text">
+    試行錯誤を重ねる中で、<br>伝え方を工夫することの大切さを学びました。
+  </div>
+  <img src="photo3.jpg">
+</section>
+
+
+
+<!-- 締め -->
+<section class="section dark">
+  <div class="text">
+    「やってみる」から、<br>すべてが始まりました。
+  </div>
+</section>
+
+<script>
+let lastScroll = 0;
+
+window.addEventListener("scroll", () => {
+  const currentScroll = window.scrollY;
+
+  if (currentScroll < lastScroll && currentScroll < 50) {
+    window.location.href = "index.html";
+  }
+
+  lastScroll = currentScroll;
+});
+</script>
+
+</body>
+</html>
